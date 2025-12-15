@@ -425,11 +425,12 @@ export default function Marketplace() {
               </p>
               <div className="space-y-3">
                 {challenges.map((challenge, i) => (
-                  <motion.label
+                  <motion.div
                     key={i}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.1 }}
+                    onClick={() => setSelected(i)}
                     className={`flex items-center gap-3 p-4 cursor-pointer border transition-all duration-200 ${
                       selected === i
                         ? 'border-green-400 bg-green-900/20'
@@ -438,11 +439,12 @@ export default function Marketplace() {
                     data-testid={`option-challenge-${i}`}
                   >
                     <div
-                      className={`w-5 h-5 border-2 flex items-center justify-center ${
+                      className={`w-5 h-5 border-2 flex items-center justify-center flex-shrink-0 ${
                         selected === i
                           ? 'border-green-400 bg-green-400'
                           : 'border-green-500/50'
                       }`}
+                      data-testid={`checkbox-challenge-${i}`}
                     >
                       {selected === i && (
                         <motion.div
@@ -452,8 +454,8 @@ export default function Marketplace() {
                         />
                       )}
                     </div>
-                    <span className="text-green-300 text-sm">{challenge}</span>
-                  </motion.label>
+                    <span className="text-green-300 text-sm" data-testid={`text-challenge-${i}`}>{challenge}</span>
+                  </motion.div>
                 ))}
               </div>
               <div className="flex flex-col gap-3 mt-6">
@@ -536,10 +538,10 @@ export default function Marketplace() {
               transition={{ repeat: Infinity, duration: 1.5 }}
               className="absolute bottom-20 text-center"
             >
-              <p className="text-green-300 tracking-widest text-lg">
+              <p className="text-green-300 tracking-widest text-lg" data-testid="text-loading-status">
                 SYNCHRONIZING CHALLENGE DATA...
               </p>
-              <p className="text-green-500/50 text-sm mt-2">
+              <p className="text-green-500/50 text-sm mt-2" data-testid="text-loading-substatus">
                 Verifying completion status
               </p>
             </motion.div>
@@ -603,13 +605,14 @@ export default function Marketplace() {
               >
                 <Shield className="w-16 h-16 text-green-400 mx-auto mb-4" />
               </motion.div>
-              <h2 className="text-green-300 text-2xl md:text-3xl tracking-widest mb-3 font-bold">
+              <h2 className="text-green-300 text-2xl md:text-3xl tracking-widest mb-3 font-bold" data-testid="text-challenge-completed">
                 CHALLENGE COMPLETED
               </h2>
               <motion.p
                 animate={{ opacity: [0.3, 1, 0.3] }}
                 transition={{ repeat: Infinity, duration: 1.5 }}
                 className="text-green-400"
+                data-testid="text-generating-credentials"
               >
                 GENERATING ACCESS CREDENTIALS...
               </motion.p>
@@ -631,7 +634,7 @@ export default function Marketplace() {
               className="border border-green-500/60 bg-black/95 p-6 md:p-8 text-center max-w-md mx-4 shadow-[0_0_30px_rgba(0,255,0,0.3)]"
             >
               <Shield className="w-12 h-12 text-green-400 mx-auto mb-4" />
-              <h2 className="text-green-400 text-xl font-bold tracking-widest mb-6">
+              <h2 className="text-green-400 text-xl font-bold tracking-widest mb-6" data-testid="text-access-granted">
                 ACCESS GRANTED
               </h2>
               <div className="space-y-4 text-left bg-green-900/10 border border-green-500/30 p-4">
