@@ -1,6 +1,7 @@
 import * as React from "react"
-
 import { cn } from "@/lib/utils"
+
+/* ---------------- CARD ---------------- */
 
 const Card = React.forwardRef<
   HTMLDivElement,
@@ -9,13 +10,32 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "shadcn-card rounded-xl border bg-card border-card-border text-card-foreground shadow-sm",
+      "rounded-xl border bg-card text-card-foreground shadow-sm overflow-hidden",
       className
     )}
     {...props}
   />
-));
+))
 Card.displayName = "Card"
+
+/* ---------------- CARD IMAGE ---------------- */
+
+const CardImage = React.forwardRef<
+  HTMLImageElement,
+  React.ImgHTMLAttributes<HTMLImageElement>
+>(({ className, ...props }, ref) => (
+  <img
+    ref={ref}
+    className={cn(
+      "w-full h-48 object-cover",
+      className
+    )}
+    {...props}
+  />
+))
+CardImage.displayName = "CardImage"
+
+/* ---------------- CARD HEADER ---------------- */
 
 const CardHeader = React.forwardRef<
   HTMLDivElement,
@@ -26,8 +46,10 @@ const CardHeader = React.forwardRef<
     className={cn("flex flex-col space-y-1.5 p-6", className)}
     {...props}
   />
-));
+))
 CardHeader.displayName = "CardHeader"
+
+/* ---------------- CARD TITLE ---------------- */
 
 const CardTitle = React.forwardRef<
   HTMLDivElement,
@@ -44,6 +66,8 @@ const CardTitle = React.forwardRef<
 ))
 CardTitle.displayName = "CardTitle"
 
+/* ---------------- CARD DESCRIPTION ---------------- */
+
 const CardDescription = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
@@ -53,16 +77,24 @@ const CardDescription = React.forwardRef<
     className={cn("text-sm text-muted-foreground", className)}
     {...props}
   />
-));
+))
 CardDescription.displayName = "CardDescription"
+
+/* ---------------- CARD CONTENT ---------------- */
 
 const CardContent = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn("p-6 pt-0", className)} {...props} />
+  <div
+    ref={ref}
+    className={cn("p-6 pt-0", className)}
+    {...props}
+  />
 ))
 CardContent.displayName = "CardContent"
+
+/* ---------------- CARD FOOTER ---------------- */
 
 const CardFooter = React.forwardRef<
   HTMLDivElement,
@@ -75,8 +107,12 @@ const CardFooter = React.forwardRef<
   />
 ))
 CardFooter.displayName = "CardFooter"
+
+/* ---------------- EXPORTS ---------------- */
+
 export {
   Card,
+  CardImage,
   CardHeader,
   CardFooter,
   CardTitle,

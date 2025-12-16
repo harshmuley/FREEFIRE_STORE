@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { 
-  AlertTriangle, Lock, Shield, Skull, Terminal, Zap, 
+  AlertTriangle, Lock, Shield, Terminal, Zap, 
   Info, X, Clock, Award, Star, ChevronRight 
 } from 'lucide-react';
 
@@ -16,6 +16,7 @@ interface MarketplaceItem {
   tier: 'common' | 'rare' | 'epic' | 'legendary';
   difficulty: 'easy' | 'medium' | 'hard' | 'extreme';
   challengeTime: number;
+  image: string;
 }
 
 interface ChallengeState {
@@ -35,6 +36,7 @@ const items: MarketplaceItem[] = [
     tier: 'common',
     difficulty: 'easy',
     challengeTime: 60,
+    image: 'public/fsdfsafsaf.jpg',
   },
   {
     id: 2,
@@ -45,6 +47,7 @@ const items: MarketplaceItem[] = [
     tier: 'common',
     difficulty: 'easy',
     challengeTime: 90,
+    image: 'public/fsdfsafsaf.jpg',
   },
   {
     id: 3,
@@ -55,6 +58,7 @@ const items: MarketplaceItem[] = [
     tier: 'rare',
     difficulty: 'medium',
     challengeTime: 120,
+    image: 'public/fsdfsafsaf.jpg',
   },
   {
     id: 4,
@@ -65,6 +69,7 @@ const items: MarketplaceItem[] = [
     tier: 'rare',
     difficulty: 'medium',
     challengeTime: 150,
+    image: 'public/fsdfsafsaf.jpg',
   },
   {
     id: 5,
@@ -75,6 +80,7 @@ const items: MarketplaceItem[] = [
     tier: 'epic',
     difficulty: 'hard',
     challengeTime: 180,
+    image: 'public/fsdfsafsaf.jpg',
   },
   {
     id: 6,
@@ -85,6 +91,7 @@ const items: MarketplaceItem[] = [
     tier: 'epic',
     difficulty: 'hard',
     challengeTime: 210,
+    image: 'public/fsdfsafsaf.jpg',
   },
   {
     id: 7,
@@ -95,6 +102,7 @@ const items: MarketplaceItem[] = [
     tier: 'legendary',
     difficulty: 'extreme',
     challengeTime: 240,
+    image: 'public/fsdfsafsaf.jpg',
   },
   {
     id: 8,
@@ -105,6 +113,7 @@ const items: MarketplaceItem[] = [
     tier: 'legendary',
     difficulty: 'extreme',
     challengeTime: 300,
+    image: 'public/fsdfsafsaf.jpg',
   },
 ];
 
@@ -426,15 +435,22 @@ export default function Marketplace() {
                     <Lock className="w-4 h-4 text-green-500/60" />
                   </div>
 
-                  <div className="w-full h-24 border border-green-500/20 bg-gradient-to-br from-green-900/20 to-black flex items-center justify-center relative overflow-hidden">
-                    <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(0,255,0,0.05),transparent)] animate-scan" />
-                    <Skull className="w-10 h-10 text-green-500/30" />
-                    <div className="absolute bottom-1 right-1 text-[10px] text-green-500/40">
-                      [CLASSIFIED]
-                    </div>
-                  </div>
+                 <div className="relative w-full h-24 overflow-hidden border border-green-500/20">
+                    <img
+                     src={item.image}
+                    alt={item.title}
+                      className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-300"
+                       />
 
-                  <div className="space-y-1.5">
+      {/* Scan effect */}
+                  
+
+  {/* Overlay text */}
+  <div className="absolute bottom-1 right-1 text-[10px] text-green-400/70 bg-black/60 px-1">
+    [CLASSIFIED]
+  </div>
+</div>
+<div className="space-y-1.5">
                     <h2 
                       className="text-sm font-semibold text-green-300 uppercase tracking-wide leading-tight"
                       data-testid={`text-entity-title-${item.id}`}
