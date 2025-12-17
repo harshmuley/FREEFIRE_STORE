@@ -119,24 +119,28 @@ const items: MarketplaceItem[] = [
 
 const challengesByDifficulty = {
   easy: [
-    'Win 1 Classic Match (Solo)',
-    'Get 3 Headshots in Any Mode',
-    'Survive 5 Minutes Without Damage',
+    '1 vs 1 ',
+    'Get 500 Headshots',
+    'waste your diamonds',
+    'delete your friend from friend list',
   ],
   medium: [
-    'Win 3 Classic Matches (Solo)',
-    'Get 10 Headshots in Any Mode',
-    'Survive 10 Minutes Without Revive',
+    '1 vs 1 ',
+    'Get 500 Headshots',
+    'waste your diamonds',
+    'delete your friend from friend list',
   ],
   hard: [
-    'Win 5 Ranked Matches (Solo)',
-    'Get 25 Headshots in Ranked Mode',
-    'Complete Mission Without Taking Damage',
+    '1 vs 1 ',
+    'Get 500 Headshots',
+    'waste your diamonds',
+    'delete your friend from friend list',
   ],
   extreme: [
-    'Win 10 Ranked Matches (Solo)',
-    'Get 50 Headshots in Competitive Mode',
-    'Complete Nightmare Mode Solo No Deaths',
+    '1 vs 1 ',
+    'Get 500 Headshots',
+    'waste your diamonds',
+    'delete your friend from friend list',
   ],
 };
 
@@ -358,7 +362,7 @@ export default function Marketplace() {
                 className="text-xl md:text-2xl tracking-widest uppercase text-green-400"
                 data-testid="text-header-title"
               >
-                TOR-NET :: FF-EDU-MARKET
+                FF ID MARKET EDU
               </h1>
             </div>
             <div className="flex items-center gap-3">
@@ -507,7 +511,7 @@ export default function Marketplace() {
                       data-testid={`button-buy-${item.id}`}
                     >
                       <Zap className="w-3 h-3 mr-1.5" />
-                      ACQUIRE
+                      BUY
                     </Button>
                   </div>
                 </CardContent>
@@ -675,10 +679,10 @@ export default function Marketplace() {
                 className="space-y-2"
               >
                 <p className="text-red-400 text-xl font-bold tracking-widest">
-                  INSUFFICIENT FUNDS
+                  ABE GAREEB
                 </p>
                 <p className="text-green-500/60 text-sm">
-                  Balance: 0.00 INR
+                  Balance: -69.00 INR
                 </p>
               </motion.div>
               <Button
@@ -689,7 +693,7 @@ export default function Marketplace() {
                 className="mt-6 bg-transparent border border-green-500/60 rounded-none text-green-400 uppercase tracking-wider no-default-hover-elevate no-default-active-elevate hover:bg-green-500/10 hover:border-green-400"
                 data-testid="button-funny-back"
               >
-                RETRY CONNECTION
+                Haa me gareeb hun
               </Button>
             </motion.div>
           </motion.div>
@@ -716,10 +720,10 @@ export default function Marketplace() {
                 <AlertTriangle className="w-12 h-12 text-red-500 mx-auto mb-4" />
               </motion.div>
               <h2 className="text-red-500 text-xl md:text-2xl font-bold tracking-widest mb-4">
-                NO REFUND WARNING
+                NO RETUN NO REPLACE
               </h2>
               <p className="text-red-400/80 text-sm mb-6 leading-relaxed">
-                All transactions are final. By proceeding, you acknowledge that no refunds will be issued under any circumstances.
+                Pehle hi sun le re Jha** becha hoa mal wapas nhi hoaga
               </p>
               <div className="flex flex-col gap-3">
                 <Button
@@ -727,7 +731,7 @@ export default function Marketplace() {
                   className="w-full bg-red-900/30 border border-red-500/60 rounded-none text-red-400 uppercase tracking-wider no-default-hover-elevate no-default-active-elevate hover:bg-red-800/40 hover:border-red-400"
                   data-testid="button-warning-understand"
                 >
-                  I UNDERSTAND THE RISKS
+                  I UNDERSTAND 
                 </Button>
                 <Button
                   onClick={() => {
@@ -738,7 +742,7 @@ export default function Marketplace() {
                   className="w-full text-green-500/60 uppercase text-xs tracking-wider no-default-hover-elevate no-default-active-elevate hover:text-green-400 hover:bg-transparent"
                   data-testid="button-warning-cancel"
                 >
-                  CANCEL
+                  ME BHUT Gareeb hun
                 </Button>
               </div>
             </motion.div>
@@ -760,7 +764,7 @@ export default function Marketplace() {
               className="border border-green-500/60 bg-black/95 p-6 md:p-8 text-center max-w-md mx-4 shadow-[0_0_25px_rgba(0,255,0,0.2)]"
             >
               <h2 className="text-green-400 text-lg md:text-xl font-bold tracking-widest mb-2">
-                SELECT ACQUISITION METHOD
+                PAYMENT TYPE
               </h2>
               {selectedItem && (
                 <div className="mb-6 space-y-1">
@@ -781,7 +785,7 @@ export default function Marketplace() {
                   <div className="flex flex-col items-center">
                     <span className="text-lg">PAY NOW</span>
                     <span className="text-xs text-green-500/60 mt-1">
-                      Instant access via crypto
+                      JO TERE PAS HONGE NHI GAREEB
                     </span>
                   </div>
                 </Button>
@@ -795,9 +799,9 @@ export default function Marketplace() {
                   data-testid="button-choice-challenge"
                 >
                   <div className="flex flex-col items-center">
-                    <span className="text-lg">COMPLETE CHALLENGE</span>
+                    <span className="text-lg">FREE FUND</span>
                     <span className="text-xs text-yellow-500/60 mt-1">
-                      Earn access through gameplay
+                      KAR DE CLICK PATA THA YHI CLICK KAREGA
                     </span>
                   </div>
                 </Button>
@@ -970,7 +974,7 @@ export default function Marketplace() {
               className="absolute bottom-20 text-center"
             >
               <p className="text-green-300 tracking-widest text-lg" data-testid="text-loading-status">
-                SYNCHRONIZING CHALLENGE DATA...
+                RUK JA CHECK KAR LENE DE...
               </p>
               <p className="text-green-500/50 text-sm mt-2" data-testid="text-loading-substatus">
                 Verifying completion status
