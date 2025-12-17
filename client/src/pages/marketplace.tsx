@@ -104,17 +104,7 @@ const items: MarketplaceItem[] = [
     challengeTime: 240,
     image: 'public/random4.jpg',
   },
-  {
-    id: 8,
-    title: 'ELITE SHADOW ENTITY',
-    code: '0xFF-S00',
-    price: '99,999',
-    level: 'CLASSIFIED',
-    tier: 'legendary',
-    difficulty: 'extreme',
-    challengeTime: 300,
-    image: 'public/fsdfsafsaf.jpg',
-  },
+  
 ];
 
 const challengesByDifficulty = {
