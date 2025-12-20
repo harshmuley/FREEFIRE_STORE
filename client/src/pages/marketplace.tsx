@@ -112,7 +112,7 @@ const challengesByDifficulty = {
     '1 vs 1 ',
     'Get 500 Headshots',
     'waste your diamonds',
-    'delete your friend from friend list',
+    'delete your friend from friend list.',
   ],
   medium: [
     '1 vs 1 ',
